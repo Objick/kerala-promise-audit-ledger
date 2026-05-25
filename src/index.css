@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-serif: 'Lora', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #08090f;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Thin Glowing custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030407;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #131722;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.8);
+  }
+}
+
+@theme {
+  --color-page-bg: #08090f;
+  --color-panel-bg: rgba(10, 12, 20, 0.6);
+  --color-hover-surface: rgba(25, 30, 50, 0.7);
+  --color-border-default: rgba(255, 255, 255, 0.06);
+  --color-border-hover: rgba(99, 102, 241, 0.4);
+  --color-input-bg: rgba(7, 8, 15, 0.8);
+  --color-muted-text: #94a3b8;
+  --color-primary-text: #f8fafc;
+  
+  --color-ldf-red: #ef4444;
+  --color-udf-blue: #2563eb;
+  --color-nda-saffron: #ea580c;
+}
+
+/* Glassmorphism Dossier File Cards */
+.glass-card {
+  background: rgba(9, 11, 20, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6), 0 0 20px -5px rgba(255, 255, 255, 0.03);
+}
+
+/* Dossier tab accent top and left */
+.dossier-card {
+  border-left-width: 4px;
+}
+
+.dossier-card-expanded {
+  background: rgba(13, 16, 27, 0.85);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Dynamic Themed Background Gradients for Kerala Politics - Disabled for neutrality */
+.mesh-bg {
+  background-color: #08090f;
+  background-attachment: fixed;
+  transition: background-image 0.8s ease-in-out;
+}
+
+.mesh-bg.theme-mixed,
+.mesh-bg.theme-LDF,
+.mesh-bg.theme-UDF {
+  background-image: none !important;
+}
+
+/* Administrative Ink Stamps */
+.ink-stamp {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  text-transform: uppercase;
+  border-width: 2.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  display: inline-block;
+  transform: rotate(-3deg);
+  opacity: 0.85;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease-in-out;
+}
+
+.ink-stamp:hover {
+  transform: rotate(-1deg) scale(1.05);
+}
+
+.ink-stamp-fulfilled {
+  border-color: #10b981;
+  color: #10b981;
+  background-color: rgba(16, 185, 129, 0.04);
+  box-shadow: inset 0 0 4px rgba(16, 185, 129, 0.15), 0 0 8px rgba(16, 185, 129, 0.15);
+  text-shadow: 0 0 2px rgba(16, 185, 129, 0.4);
+}
+
+.ink-stamp-broken {
+  border-color: #f43f5e;
+  color: #f43f5e;
+  background-color: rgba(244, 63, 94, 0.04);
+  box-shadow: inset 0 0 4px rgba(244, 63, 94, 0.15), 0 0 8px rgba(244, 63, 94, 0.15);
+  text-shadow: 0 0 2px rgba(244, 63, 94, 0.4);
+}
+
+.ink-stamp-partial {
+  border-color: #f59e0b;
+  color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.04);
+  box-shadow: inset 0 0 4px rgba(245, 158, 11, 0.15), 0 0 8px rgba(245, 158, 11, 0.15);
+  text-shadow: 0 0 2px rgba(245, 158, 11, 0.4);
+}
+
+.ink-stamp-inprogress {
+  border-color: #f97316;
+  color: #f97316;
+  background-color: rgba(249, 115, 22, 0.04);
+  box-shadow: inset 0 0 4px rgba(249, 115, 22, 0.15), 0 0 8px rgba(249, 115, 22, 0.15);
+  text-shadow: 0 0 2px rgba(249, 115, 22, 0.4);
+}
+
+.ink-stamp-pending {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.04);
+  box-shadow: inset 0 0 4px rgba(59, 130, 246, 0.15), 0 0 8px rgba(59, 130, 246, 0.15);
+  text-shadow: 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+.ink-stamp-disputed {
+  border-color: #64748b;
+  color: #64748b;
+  background-color: rgba(100, 116, 139, 0.04);
+  box-shadow: inset 0 0 4px rgba(100, 116, 139, 0.15), 0 0 8px rgba(100, 116, 139, 0.15);
+  text-shadow: 0 0 2px rgba(100, 116, 139, 0.4);
+}
+
+.ink-stamp-unverifiable {
+  border-color: #a855f7;
+  color: #a855f7;
+  background-color: rgba(168, 85, 247, 0.04);
+  box-shadow: inset 0 0 4px rgba(168, 85, 247, 0.15), 0 0 8px rgba(168, 85, 247, 0.15);
+  text-shadow: 0 0 2px rgba(168, 85, 247, 0.4);
+}
+
+/* Glowing Neon Utilities */
+.glow-text-blue {
+  text-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+.glow-text-red {
+  text-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+.glow-text-purple {
+  text-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+}
+
+/* Timeline Custom Connectors */
+.spine-glowing {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.2) 0%, rgba(124, 58, 237, 0.4) 50%, rgba(239, 68, 68, 0.2) 100%);
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.25);
+}
+
+/* Parliamentary Seating Map Styles */
+.assembly-chamber-container {
+  position: relative;
+  background: radial-gradient(circle at center, rgba(16, 24, 48, 0.4) 0%, rgba(4, 6, 12, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.assembly-seat-dot {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.assembly-seat-dot:hover {
+  transform: scale(1.6);
+  filter: drop-shadow(0 0 6px var(--seat-color, currentColor));
+}
+
+/* Print Utilities */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Scrollbar Utility for Horizontal Touch Scrolling */
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+}
+.scrollbar-none {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+
+/* Faint CRT overlay ONLY for splash screen */
+.splash-crt {
+  position: relative;
+}
+.splash-crt::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 3px, 5px 100%;
+  z-index: 9999;
+  opacity: 0.03; /* Kept very faint to maintain readability and avoid retro-game UI feeling */
+  pointer-events: none;
+}
+
+/* Projector flicker effect */
+@keyframes projector-flicker {
+  0%, 100% { opacity: 0.95; }
+  10% { opacity: 0.85; }
+  35% { opacity: 0.90; }
+  50% { opacity: 0.75; }
+  58% { opacity: 0.88; }
+  72% { opacity: 0.80; }
+  85% { opacity: 0.92; }
+}
+.animate-projector {
+  animation: projector-flicker 0.6s infinite;
+}
+
+/* Malayalam/English Typewriter Mechanical Cursor */
+.typewriter-cursor::after {
+  content: " _";
+  animation: blink 0.9s step-end infinite;
+  color: #e2e8f0;
+}
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: inherit }
+}
+
+/* Archive Mode Overlays for Main Ledger */
+.archive-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.35) 100%);
+  opacity: 0.04; /* Very subtle vignette, only 2-4% */
+  mix-blend-mode: multiply;
+}
+
+.archive-paper-texture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 998;
+  opacity: 0.02; /* Extremely subtle paper texture */
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Slow microscopic dust particle drifts */
+@keyframes dust-drift {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% {
+    transform: translateY(-100px) translateX(20px) rotate(45deg);
+    opacity: 0;
+  }
+}
+.dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: dust-drift 15s linear infinite;
+}
+
+/* Muted maroon archival accents override */
+.archival-border-maroon {
+  border-color: rgba(88, 28, 28, 0.15);
+  box-shadow: inset 0 0 10px rgba(88, 28, 28, 0.02), 0 0 12px rgba(88, 28, 28, 0.02);
+}
+
+.font-serif-doc {
+  font-family: var(--font-serif), Georgia, serif;
+}
